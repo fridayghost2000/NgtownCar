@@ -282,14 +282,14 @@ export default function HomeScreen({
           </Button>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-1 no-scrollbar @2xl:grid @2xl:grid-cols-4 @2xl:overflow-visible">
+        <div className="flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory no-scrollbar @2xl:grid @2xl:grid-cols-4 @2xl:overflow-visible">
           {SERVICES.slice(0, 4).map((service) => (
             <Button
               key={service.id}
               type="button"
               variant="ghost"
               onClick={() => onStartBooking({ serviceId: service.id })}
-              className="h-auto w-44 shrink-0 flex-col items-stretch whitespace-normal rounded-[22px] bg-white p-2.5 text-left shadow-[0_4px_18px_rgba(0,0,0,0.03)] @2xl:w-full"
+              className="h-auto w-[calc((100%-12px)/2)] shrink-0 snap-start flex-col items-stretch whitespace-normal rounded-[22px] border border-black/[0.06] bg-white p-2.5 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)] @2xl:w-full"
             >
               <div className="h-20 overflow-hidden rounded-[16px] bg-[#F5F3F0] @2xl:h-24">
                 <img

@@ -38,13 +38,13 @@ export default function ServicesScreen({
 
       {/* Category Pills */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory}>
-        <div className="mt-4 overflow-x-auto no-scrollbar px-5">
-          <TabsList className="w-max gap-2">
+        <div className="mt-4 px-5">
+          <TabsList className="flex w-full items-center justify-between gap-1 border border-black/[0.06] p-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
             {CATEGORIES.map((cat) => (
               <TabsTrigger
                 key={cat}
                 value={cat}
-                className="px-4 py-2 text-[12.5px] font-semibold"
+                className="flex-1 px-2 py-1.5 text-[11.5px] font-medium"
               >
                 {cat}
               </TabsTrigger>
@@ -54,16 +54,16 @@ export default function ServicesScreen({
       </Tabs>
 
       {/* Services List */}
-      <div className="mt-3 grid grid-cols-1 gap-3 px-5 @2xl:grid-cols-2 @2xl:gap-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 px-5 @2xl:grid-cols-2">
         {visibleServices.map((svc) => {
           const isExpanded = expandedId === svc.id;
           return (
             <Card
               as="article"
               key={svc.id}
-              className="rounded-3xl border border-black/[0.06] p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+              className="flex flex-col overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
             >
-              <div className="relative h-28 w-full overflow-hidden rounded-[18px] bg-[#F5F3F0]">
+              <div className="relative h-44 w-full shrink-0 bg-[#F5F3F0]">
                 <img
                   src={svc.image}
                   alt={svc.title}
@@ -72,35 +72,35 @@ export default function ServicesScreen({
                 />
               </div>
 
-              <div className="mt-2.5 px-0.5">
-                <h2 className="line-clamp-1 text-[14px] font-semibold text-[#111111]">
+              <div className="flex flex-1 flex-col p-4">
+                <h2 className="text-[16px] font-semibold leading-snug text-[#111111]">
                   {svc.title}
                 </h2>
-                <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#6E6E6E]">
+                <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-[#6E6E6E]">
                   {svc.summary}
                 </p>
 
                 {isExpanded && (
-                  <ul className="mt-2 space-y-1 rounded-2xl bg-[#F5F3F0] p-2.5">
+                  <ul className="mt-3 space-y-1.5 rounded-2xl bg-[#F5F3F0] p-3">
                     {svc.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 text-[10.5px] text-[#111111]"
+                        className="flex items-start gap-2 text-[11.5px] leading-snug text-[#111111]"
                       >
-                        <CheckIcon className="mt-0.5 h-3 w-3 shrink-0 text-[#111111]" />
+                        <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#111111]" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                <div className="mt-2 flex items-center justify-between gap-2">
+                <div className="mt-auto flex items-center justify-between gap-2 pt-4">
                   <Button
                     type="button"
                     variant="secondary"
                     size="sm"
                     onClick={() => setExpandedId(isExpanded ? null : svc.id)}
-                    className="h-auto rounded-full px-3.5 py-1.5 text-[10.5px] font-semibold text-[#111111] transition-colors hover:bg-[#EAE7E2]"
+                    className="h-auto rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-[#111111] transition-colors hover:bg-[#EAE7E2]"
                   >
                     {isExpanded ? 'Less' : 'Details'}
                   </Button>
@@ -110,7 +110,7 @@ export default function ServicesScreen({
                     variant="default"
                     size="sm"
                     onClick={() => onStartBooking({ serviceId: svc.id })}
-                    className="h-auto gap-1 rounded-full px-3.5 py-1.5 text-[10.5px] font-semibold text-white transition-transform active:scale-95"
+                    className="h-auto gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-white transition-transform active:scale-95"
                   >
                     <span>Book</span>
                     <ArrowUpRightIcon className="h-3 w-3" />
